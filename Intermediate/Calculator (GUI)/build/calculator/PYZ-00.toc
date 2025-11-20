@@ -1,6 +1,6 @@
 ('C:\\Users\\Khanyi '
  'Nel\\OneDrive\\Documents\\GitHub\\Development_Upskill\\Intermediate\\Calculator '
- '(GUI)\\build\\calculator\\PYZ-00.pyz',
+ '(GUI)\\build\\Calculator\\PYZ-00.pyz',
  [('__future__',
    'C:\\Users\\Khanyi '
    'Nel\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\__future__.py',

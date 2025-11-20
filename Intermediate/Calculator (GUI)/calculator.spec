@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['calculator.py'],
+    ['C:\\Users\\Khanyi Nel\\OneDrive\\Documents\\GitHub\\Development_Upskill\\Intermediate\\Calculator (GUI)\\Calculator.py'],
     pathex=[],
     binaries=[],
     datas=[],
@@ -22,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='calculator',
+    name='Calculator',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -35,5 +35,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['calculator.ico'],
+    icon=['C:\\Users\\Khanyi Nel\\OneDrive\\Documents\\GitHub\\Development_Upskill\\Intermediate\\Calculator (GUI)\\calculator.ico'],
 )

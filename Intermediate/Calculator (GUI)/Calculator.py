@@ -1,3 +1,4 @@
+import os
 import tkinter as tk
 from tkinter import ttk
 import math
@@ -41,7 +42,10 @@ window = tk.Tk()
 window.title("Modern Scientific Calculator")
 window.geometry("520x650")
 window.resizable(True, True)
-
+ 
+base_path = os.path.dirname(os.path.abspath(__file__))
+icon_path = os.path.join(base_path, "calculator.ico")
+window.iconbitmap(icon_path)                         
 # -----------------------------
 # DISPLAY
 # -----------------------------
