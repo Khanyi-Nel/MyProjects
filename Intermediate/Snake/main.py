@@ -14,6 +14,7 @@ clock = pygame.time.Clock()
 # Create game objects
 snake = Snake()
 apple = Apple()
+apple.spawn(snake.body)
 
 running = True
 while running:
@@ -38,7 +39,7 @@ while running:
     # Check collision with apple
     if snake.body[0] == apple.position:
         snake.eat()
-        apple.randomize()
+        apple.spawn(snake.body)
 
     # Check game over conditions
     if snake.collide_wall() or snake.collide_self():
