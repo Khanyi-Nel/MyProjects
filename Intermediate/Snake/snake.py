@@ -1,63 +1,51 @@
 import pygame
-import random
-import sys
+from settings import COLS, ROWS, CELL_SIZE, GREEN 
 
-# -----------------------------
-# Initialize Pygame
-# -----------------------------
-pygame.init()
+class Snake:
 
-# -----------------------------
-# Constants
-# -----------------------------
-WIDTH, HEIGHT = 640, 480
-CELL_SIZE = 20
-FPS = 10
+    def __init__(self):
+        self.reset()
 
-WHITE = (255, 255, 255)
-BLACK = (0, 0, 0)
-GREEN = (0, 255, 0)
-RED = (255, 0, 0)
+    def reset(self):
+        self.body = [(5, 5), (4, 5), (3, 5)]
+        self.direction = (1, 0)
+        self.grow = False
 
-# -----------------------------
-# Set up display
-# -----------------------------
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Snake Game")
+    def move(self):
+        head = self.body[0]
 
-# -----------------------------
-# Clock
-# -----------------------------
-clock = pygame.time.Clock()
+        new_head = (
+            head[0] + self.direction[0],
+            head[1] + self.direction[1]
+        )
 
-# -----------------------------
-# Snake & Food
-# -----------------------------
-snake = [(WIDTH // 2, HEIGHT // 2)]
-snake_dir = (0, -CELL_SIZE)  # start moving up
-food = (random.randrange(0, WIDTH, CELL_SIZE), random.randrange(0, HEIGHT, CELL_SIZE))
+        self.body.insert(0, new_head)
 
-# -----------------------------
-# Game loop
-# -----------------------------
-while True:
-    # Event handling
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-            sys.exit()
-        elif event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_UP and snake_dir != (0, CELL_SIZE):
-                snake_dir = (0, -CELL_SIZE)
-            elif event.key == pygame.K_DOWN and snake_dir != (0, -CELL_SIZE):
-                snake_dir = (0, CELL_SIZE)
-            elif event.key == pygame.K_LEFT and snake_dir != (CELL_SIZE, 0):
-                snake_dir = (-CELL_SIZE, 0)
-            elif event.key == pygame.K_RIGHT and snake_dir != (-CELL_SIZE, 0):
-                snake_dir = (CELL_SIZE, 0)
+        if not self.grow:
+            self.body.pop()
+        else:
+            self.grow = False
 
-    # Move snake
-    new_head = (snake[0][0] + snake_dir[0], snake[0][1] + snake_dir[1])
-    snake.insert(0, new_head)
+    def change_direction(self, direction):
+        if (direction[0] * -1, direction[1] * -1) != self.direction:
+            self.direction = direction
 
-    # Check for collision
+    def eat(self):
+        self.grow = True
+
+    def collide_self(self):
+        return self.body[0] in self.body[1:]
+
+    def collide_wall(self):
+        head = self.body[0]
+        return not (0 <= head[0] < COLS and 0 <= head[1] < ROWS)
+
+    def draw(self, screen):
+        for segment in self.body:
+            rect = pygame.Rect(
+                segment[0] * CELL_SIZE,
+                segment[1] * CELL_SIZE,
+                CELL_SIZE,
+                CELL_SIZE
+            )
+            pygame.draw.rect(screen, GREEN, rect)
