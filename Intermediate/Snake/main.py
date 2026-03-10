@@ -1,7 +1,10 @@
+import os
+os.environ['SDL_AUDIODRIVER'] = 'dummy'
+os.environ['XDG_RUNTIME_DIR'] = '/tmp'
 import pygame
 from snake import Snake
 from apple import Apple
-from settings import *  # Make sure this defines WINDOW_WIDTH, WINDOW_HEIGHT, TURQUOISE, etc.
+from settings import *  # Ensure WINDOW_WIDTH, WINDOW_HEIGHT, TURQUOISE, etc. are defined
 
 pygame.init()
 
@@ -22,7 +25,6 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_UP:
                 snake.change_direction((0, -1))
