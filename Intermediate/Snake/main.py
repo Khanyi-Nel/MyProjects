@@ -9,7 +9,7 @@ from settings import *  # Ensure WINDOW_WIDTH, WINDOW_HEIGHT, TURQUOISE, etc. ar
 pygame.init()
 
 # Set up the screen
-screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
+screen = pygame.display.set_mode((WINDOW_WIDTH[400], WINDOW_HEIGHT[600]))
 pygame.display.set_caption("Snake Game")
 
 clock = pygame.time.Clock()
